@@ -13,7 +13,7 @@ export default function RootLayout({ children }) {
       <body>
         <Theme>
           <NavBar />
-          <main>{children}</main>
+          <main className="p-5">{children}</main>
         </Theme>
       </body>
     </html>
