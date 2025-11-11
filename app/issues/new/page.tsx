@@ -10,6 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { createIssueSchema } from "@/app/validationSchemas";
 import SimpleMDE from "react-simplemde-editor";
 import "easymde/dist/easymde.min.css";
+import ErrorMessages from "@/app/components/ErrorMessages";
 
 type IssueForm = z.infer<typeof createIssueSchema>;
 // TODO: The Text Errors Not Displaying
@@ -48,11 +49,7 @@ const NewIssuePage = () => {
         <TextField.Root>
           <TextField.Input placeholder="Title Input" {...register("title")} />
         </TextField.Root>
-        {errors.title && (
-          <Text color="red" as="p">
-            {errors.title.message}
-          </Text>
-        )}
+        <ErrorMessages>{errors.title?.message}</ErrorMessages>
         <Controller
           name="description"
           control={control}
@@ -60,11 +57,7 @@ const NewIssuePage = () => {
             <SimpleMDE placeholder="Description" {...field} />
           )}
         />
-        {errors.description && (
-          <Text as="p" color="red">
-            {errors.description.message}
-          </Text>
-        )}
+        <ErrorMessages>{errors.description?.message}</ErrorMessages>
 
         <Button>Submit New Issue</Button>
       </form>
