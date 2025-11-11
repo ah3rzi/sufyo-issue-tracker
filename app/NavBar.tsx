@@ -1,11 +1,15 @@
+"use client";
 import Link from "next/link";
 import React from "react";
 import { BsBugFill } from "react-icons/bs";
+import { usePathname } from "next/navigation";
+import classNames from "classnames";
 
 const NavBar = () => {
+  const currentPath = usePathname();
   const links = [
     { href: "/", label: "Dashboard" },
-    { href: "/issue", label: "Issue" },
+    { href: "/issues", label: "Issue" },
   ];
 
   return (
@@ -18,7 +22,11 @@ const NavBar = () => {
           <Link
             href={link.href}
             key={link.href}
-            className="text-slate-500 hover:text-slate-800"
+            className={classNames({
+              "text-slate-800": link.href === currentPath,
+              "text-slate-500": link.href !== currentPath,
+              "hover:text-slate-800 transition-colors": true,
+            })}
           >
             {link.label}
           </Link>
