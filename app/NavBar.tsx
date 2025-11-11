@@ -23,7 +23,7 @@ const NavBar = () => {
             href={link.href}
             key={link.href}
             className={classNames({
-              "text-slate-800": link.href === currentPath,
+              "text-slate-800 font-semibold": link.href === currentPath,
               "text-slate-500": link.href !== currentPath,
               "hover:text-slate-800 transition-colors": true,
             })}
