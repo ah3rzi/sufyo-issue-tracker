@@ -2,6 +2,7 @@ import { prisma } from "@/prisma/client";
 import { Button, Table } from "@radix-ui/themes";
 import Link from "next/link";
 import React from "react";
+import IssueStatusBadge from "../components/IssueStatusBadge";
 
 const IssuePage = async () => {
   const issues = await prisma.issue.findMany();
@@ -30,10 +31,12 @@ const IssuePage = async () => {
             <Table.Row>
               <Table.RowHeaderCell>
                 {i.title}
-                <div className="block md:hidden">{i.status}</div>
+                <div className="block md:hidden">
+                  <IssueStatusBadge status={i.status} />
+                </div>
               </Table.RowHeaderCell>
               <Table.Cell className="hidden md:table-cell">
-                {i.status}
+                <IssueStatusBadge status={i.status} />
               </Table.Cell>
               <Table.Cell className="hidden md:table-cell">
                 {i.createdAt.toDateString()}
