@@ -1,20 +1,18 @@
 "use client";
 
+import { ErrorMessages, Spinner } from "@/app/components";
+import { createIssueSchema } from "@/app/validationSchemas";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Callout, TextField } from "@radix-ui/themes";
-import { useForm, Controller } from "react-hook-form";
 import axios from "axios";
+import "easymde/dist/easymde.min.css";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
 import z from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { createIssueSchema } from "@/app/validationSchemas";
-import "easymde/dist/easymde.min.css";
-import ErrorMessages from "@/app/components/ErrorMessages";
-import Spinner from "@/app/components/Spinner";
-import dynamic from "next/dynamic";
 
 type IssueForm = z.infer<typeof createIssueSchema>;
-// TODO: The Text Errors Not Displaying
 
 const SimpleMDE = dynamic(() => import("react-simplemde-editor"), {
   ssr: false,
@@ -31,6 +29,7 @@ const NewIssuePage = () => {
     resolver: zodResolver(createIssueSchema),
   });
   const [isSubmitting, setSubmitting] = useState(false);
+  // FIXME: The Text Errors Not Displaying
   const [error, setError] = useState("");
 
   const onSubmit = handleSubmit(async (data) => {
