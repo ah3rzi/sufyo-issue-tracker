@@ -1,5 +1,5 @@
 import { prisma } from "@/prisma/client";
-import { Button, Table } from "@radix-ui/themes";
+import { Table } from "@radix-ui/themes";
 import Link from "next/link";
 import React from "react";
 import IssueStatusBadge from "../components/IssueStatusBadge";
@@ -29,7 +29,7 @@ const IssuePage = async () => {
           {issues.map((i) => (
             <Table.Row>
               <Table.RowHeaderCell>
-                {i.title}
+                <Link href={`/issues/${i.id}`}>{i.title}</Link>
                 <div className="block md:hidden">
                   <IssueStatusBadge status={i.status} />
                 </div>
