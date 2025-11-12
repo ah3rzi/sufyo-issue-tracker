@@ -8,7 +8,7 @@ import ActionButtons from "./ActionButtons";
 
 const IssuePage = async () => {
   const issues = await prisma.issue.findMany();
-  await delay(2000);
+  // await delay(2000);
   return (
     <div>
       <ActionButtons />
