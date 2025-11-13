@@ -11,7 +11,7 @@ const IssueDetails = ({ issue }: { issue: Issue }) => {
         <IssueStatusBadge status={issue.status} />
         <Text>{issue.createdAt.toDateString()}</Text>
       </Flex>
-      <Card className="prose" my="2">
+      <Card className="prose max-w-full" my="2">
         <ReactMarkdown>{issue.description}</ReactMarkdown>
       </Card>
     </>
