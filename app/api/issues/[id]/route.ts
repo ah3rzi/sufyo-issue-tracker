@@ -1,5 +1,6 @@
 import { IssueSchema } from "@/app/validationSchemas";
 import { prisma } from "@/prisma/client";
+import delay from "delay";
 import { NextRequest, NextResponse } from "next/server";
 
 
@@ -31,17 +32,17 @@ export async function PATCH(
 }
 
 export async function DELETE(
-    request:NextRequest, 
-    { params } : {params : {id : string}}) {
-        const issue = await prisma.issue.findUnique({
-            where : {id : parseInt(params.id)}
-        })
+request:NextRequest, 
+{ params } : {params : {id : string}}) {
+    const issue = await prisma.issue.findUnique({
+        where : {id : parseInt(params.id)}
+    })
 
-        if(!issue) 
-            return NextResponse.json({error : 'Invalid issue'}, {status : 404})
+    if(!issue) 
+        return NextResponse.json({error : 'Invalid issue'}, {status : 404})
 
-        await prisma.issue.delete({
-            where : {id : issue.id}
-        })
-        return NextResponse.json({})
-    }
+    await prisma.issue.delete({
+        where : {id : issue.id}
+    })
+    return NextResponse.json({})
+}
