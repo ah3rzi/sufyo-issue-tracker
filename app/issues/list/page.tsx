@@ -1,7 +1,7 @@
 import { Link } from "@/app/components";
 import { prisma } from "@/prisma/client";
 import { Table } from "@radix-ui/themes";
-import IssueStatusBadge from "../components/IssueStatusBadge";
+import { IssueStatusBadge } from "@/app/components";
 import ActionButtons from "./ActionButtons";
 
 const IssuePage = async () => {
