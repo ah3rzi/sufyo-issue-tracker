@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BsBugFill } from "react-icons/bs";
+import { AiFillBug } from "react-icons/ai";
 
 const NavBar = () => {
   const currentPath = usePathname();
@@ -17,7 +18,8 @@ const NavBar = () => {
   return (
     <div className="flex space-x-6 border-b h-14 px-5 mb-5 items-center">
       <Link href="/">
-        <BsBugFill />
+        <BsBugFill size="25px" />
+        {/* <AiFillBug size="25px" /> */}
       </Link>
       <ul className="flex space-x-6">
         {links.map((link) => (
