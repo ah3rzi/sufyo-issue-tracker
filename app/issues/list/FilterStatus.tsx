@@ -17,7 +17,7 @@ const FilterStatus = () => {
 
   return (
     <Select.Root
-      defaultValue={searchParams.get("status")}
+      defaultValue={searchParams.get("status") || undefined}
       onValueChange={(status) => {
         const params = new URLSearchParams();
         if (status) params.append("status", status);
