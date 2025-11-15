@@ -5,7 +5,7 @@ import FilterStatus from "./FilterStatus";
 
 const ActionButtons = () => {
   return (
-    <Flex mb="3" justify="between">
+    <Flex justify="between">
       <FilterStatus />
       <Button>
         <Link href="/issues/new">New Issue</Link>
