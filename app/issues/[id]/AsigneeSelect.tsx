@@ -1,16 +1,29 @@
 "use client";
+import { User } from "@prisma/client";
 import { Select } from "@radix-ui/themes";
-import React from "react";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
 
 const AsigneeSelect = () => {
+  const [users, setUsers] = useState<User[]>([]);
+  useEffect(() => {
+    const fetchUsers = async () => {
+      const { data } = await axios.get<User[]>("/api/users");
+      setUsers(data);
+    };
+    fetchUsers();
+  }, []);
   return (
     <Select.Root>
-      <Select.Trigger placeholder="Asigee..." />
+      <Select.Trigger placeholder="Asign...." />
       <Select.Content>
         <Select.Group>
           <Select.Label>Sugestations</Select.Label>
-          <Select.Item value="1">Arahman Herzi</Select.Item>
-          <Select.Item value="2">Muuse Jama</Select.Item>
+          {users.map((user) => (
+            <Select.Item key={user.id} value={user.id}>
+              {user.name}
+            </Select.Item>
+          ))}
         </Select.Group>
       </Select.Content>
     </Select.Root>
