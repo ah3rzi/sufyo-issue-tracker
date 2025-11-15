@@ -7,34 +7,27 @@ import axios from "axios";
 import toast, { Toaster } from "react-hot-toast";
 
 const AsigneeSelect = ({ issue }: { issue: Issue }) => {
-  const {
-    data: users,
-    error,
-    isLoading,
-  } = useQuery({
-    queryKey: ["users"],
-    queryFn: () => axios.get("/api/users").then((res) => res.data),
-    staleTime: 60 * 1000, //60s
-    retry: 3,
-  });
+  const { data: users, error, isLoading } = useUsers();
 
   if (isLoading) return <Skeleton />;
   if (error) return null;
+
+  const assignIssue = async (userId: string) => {
+    try {
+      await axios.patch("/api/issues/" + issue.id, {
+        assignedToUserId: userId || null,
+      });
+      toast.success("User Assigned to this issue");
+    } catch (error) {
+      toast.error("Changes Could Not Be Saved");
+    }
+  };
 
   return (
     <>
       <Select.Root
         defaultValue={issue.assignedToUserId || ""}
-        onValueChange={(userId) => {
-          try {
-            axios.patch("/api/issues/" + issue.id, {
-              assignedToUserId: userId || null,
-            });
-            toast.success("User Assigned to this issue");
-          } catch (error) {
-            toast.error("Changes Could Not Be Saved");
-          }
-        }}
+        onValueChange={assignIssue}
       >
         <Select.Trigger />
         <Select.Content>
@@ -53,5 +46,13 @@ const AsigneeSelect = ({ issue }: { issue: Issue }) => {
     </>
   );
 };
+
+const useUsers = () =>
+  useQuery({
+    queryKey: ["users"],
+    queryFn: () => axios.get("/api/users").then((res) => res.data),
+    staleTime: 60 * 1000, //60s
+    retry: 3,
+  });
 
 export default AsigneeSelect;
