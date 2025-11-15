@@ -4,6 +4,7 @@ import { Issue, Status } from "@prisma/client";
 import ActionButtons from "./ActionButtons";
 import IssueTable, { coloumnNames } from "./IssueTable";
 import { Flex } from "@radix-ui/themes";
+import { Metadata } from "next";
 
 export interface IssueQuery {
   status: Status;
@@ -53,4 +54,10 @@ const IssuePage = async ({ searchParams }: Props) => {
 };
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Issue Tracker - Issue List",
+  description: "View All List Of Project Issues",
+};
+
 export default IssuePage;

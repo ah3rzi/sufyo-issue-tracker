@@ -13,7 +13,7 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "My Next.js 13 App",
+  title: "Issue Tracker",
 };
 
 export default function RootLayout({ children }) {

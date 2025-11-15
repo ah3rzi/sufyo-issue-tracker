@@ -3,6 +3,7 @@ import IssueSummery from "./IssueSummery";
 import LatestIssue from "./LatestIssue";
 import IssueCharts from "./IssueCharts";
 import { Flex, Grid } from "@radix-ui/themes";
+import { Metadata } from "next";
 
 export default async function Home() {
   const open = await prisma.issue.count({
@@ -24,3 +25,8 @@ export default async function Home() {
     </Grid>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Issue Tracker - Dashboard",
+  description: "View Summery Of Project Issues",
+};
