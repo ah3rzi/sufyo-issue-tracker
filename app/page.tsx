@@ -1,3 +1,5 @@
+import Pagination from "./components/Pagination";
+
 export default function Home() {
-  return <h1>Hello Next.js 13.4.19</h1>;
+  return <Pagination pageSize={10} itemCount={100} currentPage={5} />;
 }
