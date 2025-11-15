@@ -28,7 +28,7 @@ const Pagination = ({ currentPage, pageSize, itemCount }: Props) => {
   };
 
   return (
-    <Flex align="center" gap="2">
+    <Flex align="center" justify="end" gap="2" mr="2" mt="2">
       <Text size="2">
         page {currentPage} of {pageCount}
       </Text>
