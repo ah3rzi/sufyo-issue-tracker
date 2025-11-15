@@ -1,15 +1,5 @@
-import Pagination from "./components/Pagination";
+import LatestIssue from "./LatestIssue";
 
-export default function Home({
-  searchParams,
-}: {
-  searchParams: { page: string };
-}) {
-  return (
-    <Pagination
-      pageSize={10}
-      itemCount={100}
-      currentPage={parseInt(searchParams.page) || 1}
-    />
-  );
+export default function Home() {
+  return <LatestIssue />;
 }
